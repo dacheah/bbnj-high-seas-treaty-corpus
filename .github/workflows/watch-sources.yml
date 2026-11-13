@@ -32,7 +32,14 @@ jobs:
           git config user.name "corpus-monitor[bot]"
           git config user.email "corpus-monitor@users.noreply.github.com"
           git add monitoring/sources.json monitoring/last_report.md
-          git add monitoring/snapshots monitoring/false_alarm_log.jsonl || true
+          # Add snapshots on their own. `git add a b` fails the whole command when b
+          # is absent, and `|| true` then discards a with it. That is how the
+          # 1 November 2026 run wrote two change notes and committed neither them
+          # nor the retained page text: false_alarm_log.jsonl does not exist here.
+          git add monitoring/snapshots
+          if [ -f monitoring/false_alarm_log.jsonl ]; then
+            git add monitoring/false_alarm_log.jsonl
+          fi
           if git diff --cached --quiet; then
             echo "No baseline or report changes to commit."
           else
