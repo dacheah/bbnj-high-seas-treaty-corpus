@@ -143,8 +143,7 @@ under `un/bbnj-agreement-2023-<lang>`, `version_id: 2023-06-19`, cross-linked to
   editorial (lower-cased "preparatory commission" in prose, a corrected description of the Co-Chair's
   role, shortened cross-references). Both versions are retained; the advance record's stale
   `provenance_note` (which still claimed `extracted_unverified`) was corrected in the same pass.
-  **The other five languages (ar/zh/fr/ru/es) remain an explicit queued follow-up**
-  (`queue/candidates.md`), consistent with every secondary instrument being English-only today.
+  **The other five languages (ar/zh/fr/ru/es) are queued for after COP1** (decision 2026-12-23: activate once COP1 ends on 22 January 2027 and adopted COP1 outputs are triaged; `queue/candidates.md`), consistent with every secondary instrument being English-only today.
 - **Monitoring gap closed 2026-08-01:** the art. 12(2) MGR notifications sub-page
   (https://www.un.org/bbnjagreement/en/mgr-notifications) was covered by no source, which is how
   Notification 2026-002 / BBNJ-MGR-TEMP-2026-001 (Ireland, 16 July 2026) went unseen by the hash monitor.
@@ -158,6 +157,6 @@ under `un/bbnj-agreement-2023-<lang>`, `version_id: 2023-06-19`, cross-linked to
   documents reference-only/out — see `queue/candidates.md`).
 - **Residual:** all 16 records are `extracted_verified`. The secondary instruments (GA
   resolutions/decision, the PrepCom report, UNCLOS and the implementing agreements) are English-only;
-  the final PrepCom report's other five UN languages (ar/zh/fr/ru/es) remain an explicit queued
-  follow-up (`queue/candidates.md`), and COP1 decisions remain pending.
+  the final PrepCom report's other five UN languages (ar/zh/fr/ru/es) are queued for after COP1
+  (decision 2026-12-23; `queue/candidates.md`), and COP1 decisions remain pending.
 

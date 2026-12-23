@@ -16,7 +16,7 @@ gaps. Ingestion order: cleanest / most canonical first.
 | Source | Publishes | Status here |
 |---|---|---|
 | UNGA res. 78/272 | Establishes the Preparatory Commission | **Ingested** (`un/ga-resolution/A-RES-78-272`, `extracted_verified`); also resolutions 77/321, 79/271, 80/107 and decision 78/560 |
-| Preparatory Commission documents (1st–3rd sessions) | Working docs, recommendations, reports | **3rd-session report ingested in both versions**: advance-unedited (2026-04-02) and final A/AC.296/2026/9 (2026-05-04, supersedes advance), both `extracted_verified`; other five languages of the final report queued |
+| Preparatory Commission documents (1st–3rd sessions) | Working docs, recommendations, reports | **3rd-session report ingested in both versions**: advance-unedited (2026-04-02) and final A/AC.296/2026/9 (2026-05-04, supersedes advance), both `extracted_verified`; other five languages of the final report queued for after COP1 |
 | Conference of the Parties (COP1) | Decisions, rules of procedure, subsidiary-body instruments | **Live layer** — COP1 scheduled 11–22 January 2027; monitor and ingest as adopted; no COP decisions exist yet |
 | Clearing-House Mechanism | Governing rules + operational reporting | Capture governing *rules* only; keep *data* out of the authoritative layer |
 
@@ -51,7 +51,7 @@ the same standard as the treaty.
 | Instrument | Symbol / source | Status |
 |---|---|---|
 | Report of the Preparatory Commission (3rd session), advance | un.org PDF (advance, unedited, 2 Apr 2026) | **Ingested** `un/prepcom/report-2026-3` version `2026-04-02`; superseded by the final issue |
-| Report of the Preparatory Commission (3rd session), final | A/AC.296/2026/9 (4 May 2026; all six UN languages) | **Ingested** `un/prepcom/report-2026-3` version `2026-05-04`; supersedes the advance (other five languages queued) |
+| Report of the Preparatory Commission (3rd session), final | A/AC.296/2026/9 (4 May 2026; all six UN languages) | **Ingested** `un/prepcom/report-2026-3` version `2026-05-04`; supersedes the advance (other five languages queued for after COP1) |
 | Resolution 78/272 (establishes the PrepCom) | A/RES/78/272 (24 Apr 2024) | **Ingested** `un/ga-resolution/A-RES-78-272`; ODS |
 | Resolution 77/321 | A/RES/77/321 (1 Aug 2023) | **Ingested** `un/ga-resolution/A-RES-77-321`; ODS |
 | Resolution 79/271 | A/RES/79/271 (4 Mar 2025) | **Ingested** `un/ga-resolution/A-RES-79-271`; ODS |
