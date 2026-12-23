@@ -199,6 +199,36 @@ def clean_ia(raw, symbol, startre):
     if cur: paras.append(cur.strip())
     return "\n\n".join(re.sub(r"[ \t]{2,}"," ",p) for p in paras)+"\n"
 
+# Deterministic repairs for pdftotext -raw artefacts in the two Preparatory Commission reports.
+# The printed page separates footnote superscripts from document symbols (pdftotext -layout shows
+# "A/AC.296/2025/INF/4 7)", "A/AC.296/2025/INF/3 6 )" and "A/AC.296/2025/1 a"); -raw fuses them
+# as "INF/47 )", "INF/3 6 )", "1a" and "2a". The stored record separates them with a space so the
+# symbol itself is legible and copyable. Line-wrap spaces inside footnote URLs are removed; one
+# wrapped PSIDS URL path is also restored to the live 2025-12 hyphenated form. No lexical content
+# is added or removed.
+_REPORT_SYMBOL_REPAIRS = (
+    ("A/AC.296/2025/INF/3 6 )", "A/AC.296/2025/INF/3 6)"),
+    ("A/AC.296/2025/INF/47 )", "A/AC.296/2025/INF/4 7)"),
+    ("A/AC.296/2025/1a", "A/AC.296/2025/1 a"),
+    ("A/AC.296/2025/2a", "A/AC.296/2025/2 a"),
+)
+
+def repair_report_text(text):
+    """Repair citation/URL artefacts without changing the document's wording."""
+    for old, new in _REPORT_SYMBOL_REPAIRS:
+        text = text.replace(old, new)
+    # Spaces inserted by line wrapping inside footnote URLs.
+    text = re.sub(r"(un\.org/bbnjagreement/sites/default/files/)(\d{4})-\s+(\d{2})/",
+                  r"\1\2-\3/", text)
+    text = text.replace(
+        "sites/default/files/202512/PSIDS_AdvMechIPLCAndTK_13D ec.pdf",
+        "sites/default/files/2025-12/PSIDS_AdvMechIPLCAndTK_13Dec.pdf")
+    text = text.replace("en/meetings/preparatory- commission/",
+                        "en/meetings/preparatory-commission/")
+    text = text.replace("documents/first- Session", "documents/first-session")
+    text = text.replace("en/third- session-", "en/third-session-")
+    return text
+
 def clean_report(raw, symbol=None):
     """Clean a Preparatory Commission report.
 
@@ -208,7 +238,7 @@ def clean_report(raw, symbol=None):
     it). In-sentence references, footnote citations ("A/AC.296/2026/9.") and the annex list of
     Commission documents are NOT bare-equal and are therefore preserved, as is the first-page
     masthead ("United Nations A/AC.296/2026/9"), matching clean_un's treatment of UN mastheads.
-    Default None reproduces the advance-unedited behaviour byte-exactly.
+    Default None corresponds to the advance-unedited record in this corpus.
     """
     lines=[l.rstrip() for l in raw.replace("\r\n","\n").split("\n")]
     keep=[]
@@ -233,7 +263,7 @@ def clean_report(raw, symbol=None):
     if cur: paras.append(cur.strip())
     text="\n\n".join(re.sub(r"[ \t]{2,}"," ",p) for p in paras)+"\n"
     text=text.replace("India22","India 22")
-    return text
+    return repair_report_text(text)
 
 def clean_unclos(raw):
     lines=[l.rstrip() for l in raw.replace("\r\n","\n").split("\n")]

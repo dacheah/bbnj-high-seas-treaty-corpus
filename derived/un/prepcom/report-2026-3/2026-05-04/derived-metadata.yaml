@@ -3,10 +3,10 @@
   artifact_file: structure.json
   source_corpus_id: un/prepcom/report-2026-3
   source_version_id: '2026-05-04'
-  source_text_sha256: sha256:7665558f9e784bdac0d367027ac6b815285592e1954ff5e4fde01e9f926ca45a
+  source_text_sha256: sha256:1e32dfc2d995a6ff46eb52804641c5450db661d75ce7c85f903067bd49e2489e
   generation_method: rule_based
   generator: build_derived.py (structure)
-  generation_date: '2026-08-02'
+  generation_date: '2026-12-23'
   review_status: unreviewed
   reviewed_by: null
   license: CC-BY-4.0
@@ -19,10 +19,10 @@
   artifact_file: concepts.json
   source_corpus_id: un/prepcom/report-2026-3
   source_version_id: '2026-05-04'
-  source_text_sha256: sha256:7665558f9e784bdac0d367027ac6b815285592e1954ff5e4fde01e9f926ca45a
+  source_text_sha256: sha256:1e32dfc2d995a6ff46eb52804641c5450db661d75ce7c85f903067bd49e2489e
   generation_method: rule_based
   generator: build_derived.py (keyword fallback)
-  generation_date: '2026-08-02'
+  generation_date: '2026-12-23'
   review_status: unreviewed
   reviewed_by: null
   license: CC-BY-4.0

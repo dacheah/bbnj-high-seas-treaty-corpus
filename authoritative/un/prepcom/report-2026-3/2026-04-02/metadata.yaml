@@ -21,9 +21,9 @@ retrieval_date: '2026-07-04'
 retrieved_by: Cowork; maintainer-supplied byte-exact official UN PDF (ODS)
 original_format: pdf
 original_filename: original.pdf
-content_hash: sha256:68e4943575a6a29c243b9229a290f655a0f1d4de774bb3a1746b769f8b7811e5
+content_hash: sha256:8e4b7afd67358b8c74af2dc3ce15e17f29837eead39b94350787778716b5b6ab
 original_sha256: sha256:3e2a4743e818ae9f55c2368f32454805e34940c1813824e098826478ff82fc93
-text_sha256: sha256:68e4943575a6a29c243b9229a290f655a0f1d4de774bb3a1746b769f8b7811e5
+text_sha256: sha256:8e4b7afd67358b8c74af2dc3ce15e17f29837eead39b94350787778716b5b6ab
 text_fidelity: extracted_verified
 language: en
 authoritative_status: authentic_text
@@ -56,6 +56,16 @@ corrections:
   reference: capture/prepcom/20260504BbnjPrepComReportFinal_AdvancedUnedited_0.pdf
   note: 'Verified: word set now matches the pdftotext -raw extraction with only bibliographic noise removed
     and no words added.'
+- date: '2026-12-23'
+  change: 'Extraction repairs applied via scripts/pipelines.py repair_report_text(): line-wrap spaces removed
+    from footnote URLs (including the PSIDS path, restored to the live 2025-12 path). Source-issue typographical
+    error retained: this advance prints A/AC.296/2028/CRP.8 to CRP.11 where the final issue reads
+    A/AC.296/2026/CRP.8 to CRP.11; see the final record''s corrections.'
+  reference: capture/prepcom/20260504BbnjPrepComReportFinal_AdvancedUnedited_0.pdf
+  note: 'URL spacing plus one restored path hyphen (202512 to 2025-12); no wording changed. The earlier
+    word-set statement describes the pre-repair text (word count 34611 to 34606 after split markers).
+    The source typo is preserved because the advance is authoritative for that issue, whereas the PSIDS
+    path is restored to the live URL.'
 verification:
   status: verified
   method: Dual independent extractors (pdftotext -raw and PyMuPDF) agree on the PDF text layer (after

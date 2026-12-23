@@ -6,7 +6,7 @@ short_title: BBNJ Agreement
 jurisdiction: international
 document_type: treaty
 official_citation: A/CONF.232/2023/4; UN Treaty Collection, Chapter XXI.10; C.N.203.2023.TREATIES-XXI.10
-  (adoption)
+  (opening for signature, 20 July 2023)
 authentic_languages:
 - ar
 - zh
@@ -102,6 +102,12 @@ corrections:
     non-governmental, information-sharing, middle-income, gender-responsive, non-exhaustive, user-friendly,
     capacity-building) by joining hyphenated line-breaks; all 14 such breaks verified to be genuine compounds.
   note: Supersedes the two initial hyphen fixes recorded above.
+- date: '2026-12-23'
+  change: 'Metadata citation corrected: C.N.203.2023.TREATIES-XXI.10 is the depositary notification of opening
+    for signature (20 July 2023), not adoption. The label is corrected from ''(adoption)'' to ''(opening for
+    signature, 20 July 2023)''.'
+  reference: https://treaties.un.org/doc/Publication/CN/2023/CN.203.2023-Eng.pdf
+  note: Metadata-only correction; the authoritative text and its hashes are unchanged.
 binding_force: binding
 issuing_authority: "Intergovernmental Conference on Marine Biological Diversity of Areas Beyond National Jurisdiction (United Nations)"
 administering_authority: null

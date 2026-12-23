@@ -23,9 +23,9 @@ retrieval_date: '2026-08-02'
 retrieved_by: Cowork (provenance-corpus-builder); maintainer-supplied byte-exact official UN PDF (ODS)
 original_format: pdf
 original_filename: original.pdf
-content_hash: sha256:7665558f9e784bdac0d367027ac6b815285592e1954ff5e4fde01e9f926ca45a
+content_hash: sha256:1e32dfc2d995a6ff46eb52804641c5450db661d75ce7c85f903067bd49e2489e
 original_sha256: sha256:319ab61bbcffbc1fc61361f63468fd5c46f5e011e0f3570534a18d2c1406d047
-text_sha256: sha256:7665558f9e784bdac0d367027ac6b815285592e1954ff5e4fde01e9f926ca45a
+text_sha256: sha256:1e32dfc2d995a6ff46eb52804641c5450db661d75ce7c85f903067bd49e2489e
 text_fidelity: extracted_verified
 language: en
 authoritative_status: authentic_text
@@ -74,6 +74,17 @@ corrections:
     shortened cross-references.'
   reference: https://docs.un.org/en/A/AC.296/2026/9
   note: Recorded so the difference between the advance and final versions is auditable; both versions are retained.
+- date: '2026-12-23'
+  change: 'Citation extraction repairs applied via scripts/pipelines.py repair_report_text(): footnote-superscript
+    markers fused to document symbols are separated with the printed spacing (A/AC.296/2025/INF/3 6,
+    A/AC.296/2025/INF/4 7, A/AC.296/2025/1 a and A/AC.296/2025/2 a), and line-wrap spaces in footnote URLs
+    are removed; wording is unchanged. Also records a further difference from the superseded advance: the
+    advance prints A/AC.296/2028/CRP.8 to CRP.11, whereas this issue correctly prints A/AC.296/2026/CRP.8 to
+    CRP.11.'
+  reference: https://docs.un.org/en/A/AC.296/2026/9
+  note: 'Repairs are deterministic in scripts/pipelines.py; both versions remain stored. The earlier
+    word-multiset statement describes the pre-repair text (word count 34609 to 34602 after split
+    markers). The advance source typo is recorded here and in the advance record''s corrections.'
 binding_force: non_binding
 issuing_authority: BBNJ Preparatory Commission (United Nations)
 administering_authority: null
