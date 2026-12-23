@@ -44,7 +44,7 @@ provenance_note: 'The first UNCLOS implementing agreement — modifies the Part 
   regime; ''interpreted and applied together with Part XI as a single instrument'' (Art. 2). Authentic
   English text from the byte-exact official ODS PDF of A/RES/48/263 (the adopting resolution followed
   by the Agreement as its annex: Preamble, Articles 1–10, and an Annex of nine sections). pdftotext -raw
-  + clean_ia.py. Ingested per JC-2026-07-04-e. text_fidelity=extracted_unverified.'
+  + clean_ia.py. Ingested per JC-2026-07-04-e. text_fidelity=extracted_verified (dual-extractor agreement and rendered-page spot-check; see verification).'
 verification:
   status: verified
   method: Dual independent extractors (pdftotext -raw and PyMuPDF) agree word-for-word on the PDF text

@@ -65,8 +65,8 @@ provenance_note: 'Complete authentic English text derived from the byte-exact of
   (pdftotext -raw) extraction, chosen because the default physical-layout extraction scrambled the reading
   order of hanging-indent enumerated lists. Verified in the G-1b audit (see verification): word-for-word
   match to the official-PDF extraction, reading order cross-checked against rendered page images, article
-  sequence 1-76 complete, both annexes intact. Authentic in all six UN languages (Art. 76); the five non-English
-  texts remain recorded gaps (see GAPS.md G-2).'
+  sequence 1-76 complete, both annexes intact. Authentic in all six UN languages (Art. 76); all five non-English
+  texts are held as sibling records and are extracted_verified (see GAPS.md G-2).'
 verification:
   status: verified
   method: 'G-1b verbatim audit: (1) confirmed the stored text is a word-for-word match to the pdftotext

@@ -20,3 +20,11 @@
 Issuers/authentic languages authoritative for this field: **United Nations** (six UN languages)
 for the Agreement, UNCLOS, PrepCom and COP outputs; the enacting State (its official language)
 for national implementing legislation.
+
+---
+
+## Status correction — authentic-language texts (2026-12-23)
+
+The five non-English authentic texts are no longer gaps: all five are held as sibling records and
+are `extracted_verified` (see `GAPS.md` G-2). The policy above — flag gaps, do not fabricate
+records — is unchanged.

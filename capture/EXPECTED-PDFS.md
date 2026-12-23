@@ -1,6 +1,6 @@
-# STATUS: all five PDFs received & processed on 2026-07-03 (es/fr/ru ingested as text; zh/ar captured, text pending — see GAPS G-2c).
+# STATUS: all five non-English PDFs received and processed; all six languages are ingested and `extracted_verified` (GAPS G-2 closed 2026-07-11).
 
-# Awaiting: the five non-English authentic PDFs (for GAPS.md G-2)
+# Capture checklist — non-English authentic PDFs (historical; completed)
 
 Download each official UN PDF and save it into this `capture/` folder with the EXACT filename
 below (so the ingest step is turnkey). Source: the UN BBNJ Agreement "Text of the Agreement" page.
@@ -24,4 +24,5 @@ sibling authoritative record so the tooling can show each text with its own prov
 - Spanish  → `corpus_id: un/bbnj-agreement-2023-es`
 All: `version_id: 2023-06-19`, `authoritative_status: authentic_text`, `authentic_languages:
 [ar,zh,en,fr,ru,es]`, cross-linked via `related_documents`. Each captured byte-exact as
-`original.pdf`, extracted with `pdftotext -raw`, cleaned per language, and verified against the PDF.
+`original.pdf`; text derived per language from the PDF and verified against it (see each
+record's `verification{}` and `GAPS.md` G-2 for the language-specific methods).

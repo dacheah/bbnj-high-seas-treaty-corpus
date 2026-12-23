@@ -51,3 +51,12 @@ records (`document_type: implementing_agreement`). Reason: BBNJ is the **third**
 agreement under UNCLOS; holding the first two completes the parent-framework layer and makes
 UNCLOS's implementing-agreement architecture self-contained. Captured from the official DOALOS
 HTML texts (extracted_unverified; byte-exact PDF upgrade is a queued follow-up).
+
+---
+
+## Status correction — implementing-agreement capture (2026-12-23)
+
+The parenthetical in JC-2026-07-04-e is superseded: both prior implementing agreements were
+subsequently captured from byte-exact official ODS PDFs and verified `extracted_verified` (see
+each record's `verification{}` and `GAPS.md` G-3). The HTML-text stage and the queued byte-exact
+PDF follow-up are closed.

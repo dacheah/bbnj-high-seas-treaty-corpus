@@ -44,7 +44,7 @@ related_documents:
 provenance_note: 'The second UNCLOS implementing agreement — conservation and management of straddling
   and highly migratory fish stocks. Authentic English text from the byte-exact official ODS PDF (A/CONF.164/37):
   Preamble, Parts I–XIII (Articles 1–50), Annexes I–II. pdftotext -raw + clean_ia.py. Ingested per JC-2026-07-04-e.
-  text_fidelity=extracted_unverified.'
+  text_fidelity=extracted_verified (dual-extractor agreement and rendered-page spot-check; see verification).'
 verification:
   status: verified
   method: Dual independent extractors (pdftotext -raw and PyMuPDF) agree word-for-word on the PDF text

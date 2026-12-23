@@ -14,16 +14,23 @@
   "source_publisher": "United Nations — BBNJ Agreement website (Office of Legal Affairs / DOALOS)",
   "source_is_official": true,
   "retrieval_date": "2026-07-03",
-  "retrieved_by": "Cowork (provenance-corpus-builder), automated fetch of the official UN PDF",
-  "original_format": "txt",
-  "text_fidelity": "extracted_unverified",
+  "retrieved_by": "Cowork (provenance-corpus-builder); complete byte-exact official UN PDF supplied by the maintainer",
+  "original_format": "pdf",
+  "text_fidelity": "extracted_verified",
   "language": "en",
   "authoritative_status": "authentic_text",
   "license": "UN-materials-terms",
   "rights_note": "United Nations material. UN treaty texts are official documents that may be freely reproduced with attribution; no warranty. Authentic in the six UN languages. See https://www.un.org/en/about-us/terms-of-use and https://www.un.org/en/about-us/copyright.",
   "related_documents": ["un/unclos-1982"],
-  "capture_note": "Automated fetch of the official UN English-language PDF via the sanctioned fetch tool; extraction capped at ~142k characters. Raw fetch stored byte-exact as original.txt.",
-  "provenance_note": "PARTIAL CAPTURE — the upstream official artifact is a PDF (source_url); it was captured here via the sanctioned fetch tool, which returns a text extraction and was capped at ~142k characters. The stored authentic English text therefore covers the title, Preamble, and Articles 1–73 (Parts I–XII up to Art. 73). Articles 74–76 and Annexes I (indicative criteria for ABMTs) and II (types of capacity-building and transfer of marine technology) are NOT yet included — a recorded, not hidden, gap (see GAPS.md). Layout was normalised (see capture/clean_english.py: header/cover/page-number removal, line reflow, soft-hyphen repair) with wording unaltered, hence text_fidelity=extracted_unverified. Closing the gap and byte-for-byte PDF re-capture will be recorded as a dated corrections[] entry; the authentic text is authoritative in all six UN languages (five currently flagged as gaps).",
-  "original_source_path": "/sessions/practical-adoring-noether/mnt/Project High/bbnj-corpus/capture/raw-webfetch-english.txt",
-  "text_source_path": "/sessions/practical-adoring-noether/mnt/Project High/bbnj-corpus/capture/text-english.clean.txt"
+  "capture_note": "Complete byte-exact official UN English PDF (capture/Text of the Agreement in English.pdf) supplied by the maintainer after the initial sanctioned-fetch capture was found truncated at ~142k characters. The stored authentic English text covers title, Preamble, Parts I–XII, Articles 1–76 and Annexes I–II; verified in the G-1b audit.",
+  "provenance_note": "Complete authentic English text of the BBNJ Agreement, laid out from the content-stream-order extraction (pdftotext -raw) of the official UN PDF and normalised by capture/clean_pdf_english.py, with wording unaltered. Verified in the G-1b audit: word-for-word match to the official-PDF extraction, reading order checked against rendered page images, Article sequence 1–76 complete and both annexes intact; text_fidelity=extracted_verified. Authentic in all six UN languages (Art. 76); all five non-English texts are held as sibling records and are extracted_verified (see GAPS.md G-2).",
+  "original_source_path": "capture/Text of the Agreement in English.pdf",
+  "text_source_path": "capture/text-english.full.txt",
+  "superseded_initial_capture": {
+    "date": "2026-07-03",
+    "original_format": "txt",
+    "text_fidelity": "extracted_unverified",
+    "source_path": "capture/raw-webfetch-english.txt",
+    "note": "Initial automated fetch via the sanctioned fetch tool, capped at ~142k characters, covering title, Preamble and Articles 1–73 only (Articles 74–76 and Annexes I–II missing). Superseded the same day by the complete byte-exact official PDF; preserved here as capture history, not current status. The authoritative record carries dated capture_history and corrections[] entries."
+  }
 }

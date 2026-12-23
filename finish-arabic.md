@@ -1,5 +1,7 @@
 # finish-arabic.md — close GAPS G-2c (Arabic) on your own machine
 
+> **Historical procedure — completed 2026-07-04 and superseded 2026-07-11.** This runbook records the first Arabic OCR pass, which produced `text_fidelity: ocr_unverified`. The Arabic record is now `extracted_verified` after the dual-OCR reconciliation and page-image checks; see GAPS.md G-2c and the record's `verification{}`. Do not apply the `ocr_unverified` steps to the current corpus.
+
 **Goal:** recover machine-readable Arabic text for the BBNJ Agreement and flip
 `un/bbnj-agreement-2023-ar` from `authoritative_missing` to `authentic_text`.
 The byte-exact Arabic PDF is **already captured** as `original.pdf`, so this is a *text-layer

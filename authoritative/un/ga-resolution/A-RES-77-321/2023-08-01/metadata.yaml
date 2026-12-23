@@ -41,8 +41,8 @@ related_documents:
 - un/bbnj-agreement-2023
 provenance_note: 'Authentic English text of General Assembly resolution 77/321, extracted from the byte-exact
   official UN PDF (original.pdf; UN Official Document System) via pdftotext -raw and normalised (capture/prepcom/clean_un.py:
-  page-header/footer + barcode removal). Authentic in the six UN languages; English ingested. text_fidelity=extracted_unverified
-  pending a verbatim audit.'
+  page-header/footer + barcode removal). Authentic in the six UN languages; English ingested. text_fidelity=extracted_verified
+  (dual-extractor agreement and rendered-page spot-check; see verification).'
 verification:
   status: verified
   method: Dual independent extractors (pdftotext -raw and PyMuPDF) agree word-for-word on the PDF text

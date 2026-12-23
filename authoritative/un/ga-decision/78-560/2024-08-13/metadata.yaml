@@ -42,7 +42,7 @@ related_documents:
 provenance_note: Authentic English text of General Assembly decision 78/560, captured as the draft-decision
   document A/78/L.102 (Australia and Belize; reissued 7 Aug 2024) as adopted by consensus on 13 August
   2024. Byte-exact official UN PDF (ODS), pdftotext -raw + clean_un.py. It sets the PrepCom session dates.
-  text_fidelity=extracted_unverified.
+  text_fidelity=extracted_verified (dual-extractor agreement and rendered-page spot-check; see verification).
 verification:
   status: verified
   method: Dual independent extractors (pdftotext -raw and PyMuPDF) agree word-for-word on the PDF text
