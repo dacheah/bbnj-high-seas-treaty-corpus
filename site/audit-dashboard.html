@@ -32,6 +32,7 @@
     margin:34px 0 12px;font-weight:650}
   h2 .plain{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
   .grid{display:grid;gap:12px}
+  .grid>*{min-width:0}
   .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px 16px}
   .tile .v{font-size:30px;font-weight:660;letter-spacing:-.02em;line-height:1.05}
@@ -43,10 +44,18 @@
   .chip.good{color:var(--good-ink)} .chip.warn{color:var(--warn)}
   .cols2{grid-template-columns:1fr 1fr}
   .cols3{grid-template-columns:1.4fr 1fr}
-  @media(max-width:720px){.cols2,.cols3{grid-template-columns:1fr}}
+  @media(max-width:720px){.cols2,.cols3{grid-template-columns:1fr}.cols3 table{table-layout:fixed}.cols3 th:last-child,.cols3 td:last-child{width:76px}}
+  @media(max-width:400px){body{padding-left:12px;padding-right:12px}.cols3 .jbar{display:none}.cols3 table{font-size:12px}.cols3 th:last-child,.cols3 td:last-child{width:72px}}
+  @media(max-width:340px){body{padding-left:10px;padding-right:10px}.cols3 table{font-size:11px}}
   .bar{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px;margin:10px 0 6px}
   .seg{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;
     color:#fff;min-width:26px;border-radius:4px;white-space:nowrap;overflow:hidden;padding:0 6px}
+  .seg .lbl-short{display:none}
+  .seg.short .lbl-full{display:none}
+  .seg.short .lbl-short{display:inline}
+  .seg.short{padding:0;font-size:9.5px;letter-spacing:-.01em}
+  .seg.no-label .lbl-full,.seg.no-label .lbl-short{display:none}
+  .seg.no-label{padding:0}
   .seg.light-ink{color:var(--primary)}
   .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--secondary);margin-top:2px}
   .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -56,7 +65,7 @@
   th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
   td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   tr:last-child td{border-bottom:none}
-  .jflex{display:flex;align-items:center;gap:8px}
+  .jflex{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
   .jbar{height:8px;border-radius:4px;background:var(--blue);flex:none}
   b.h{font-size:14px}
   ul.items{list-style:none;padding:0;margin:6px 0 0}
@@ -119,9 +128,9 @@ const DATA = {
     heading: "Concept tagging",
     headingPlain: "— quality dial, not a pass/fail gate",
     segments: [
-      {label:"Curated 8.6%",    value:78,  hue:"var(--cur)"},
-      {label:"Rule-based 40.3%",value:367, hue:"var(--kw)"},
-      {label:"Untagged 51.2%",  value:466, hue:"var(--untag)", lightInk:true}
+      {label:"Curated 8.6%",    short:"8.6%", value:78,  hue:"var(--cur)"},
+      {label:"Rule-based 40.3%",short:"40.3%",value:367, hue:"var(--kw)"},
+      {label:"Untagged 51.2%",  short:"51.2%", value:466, hue:"var(--untag)", lightInk:true}
     ],
     legend: [
       {sw:"var(--cur)",   text:"Curated · 78 (flagship Agreement, human-reviewed)"},
@@ -160,7 +169,7 @@ const esc=(s)=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function bar(segs){
   const total=segs.reduce((a,s)=>a+(s.value||0),0)||1;
   return `<div class="bar" role="img">`+segs.map(s=>
-    `<div class="seg${s.lightInk?" light-ink":""}" style="flex:${s.value};background:${s.hue}" title="${esc(s.label)}">${esc(s.label)}</div>`).join("")+`</div>`;
+    `<div class="seg${s.lightInk?" light-ink":""}" style="flex:${s.value};background:${s.hue}" title="${esc(s.label)}"><span class="lbl-full">${esc(s.label)}</span><span class="lbl-short">${esc(s.short||s.label)}</span></div>`).join("")+`</div>`;
 }
 function legend(items){
   return `<div class="legend">`+items.map(i=>
@@ -202,7 +211,18 @@ out.push(`<h2>Punch-list</h2><div class="grid cols2"><div class="card"><b class=
 
 out.push(`<footer><span>Generated ${esc(D.asOf)} — measured from the corpus's own tools</span>`+D.links.map(l=>`<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("")+`</footer><p class="fine">${esc(D.footNote)}</p>`);
 
+function fitBars(){
+  document.querySelectorAll(".bar .seg").forEach(seg=>{
+    seg.classList.remove("short","no-label");
+    if(seg.scrollWidth>seg.clientWidth+0.5){
+      seg.classList.add("short");
+      if(seg.scrollWidth>seg.clientWidth+0.5) seg.classList.add("no-label");
+    }
+  });
+}
 document.getElementById("root").innerHTML=out.join("");
+fitBars();
+window.addEventListener("resize",()=>requestAnimationFrame(fitBars));
 </script>
 </body>
 </html>
