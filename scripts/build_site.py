@@ -17,9 +17,26 @@ SITE_GROUPS = CFG.get("groups")  # optional list of [document_type, label]; else
 _ci = json.load(open(os.path.join(DER, "concept-index.json"), encoding="utf-8"))
 VOCAB, CINDEX = _ci["vocabulary"], _ci["index"]
 
-def sl(cid): return "i_" + cid.replace("/", "_") + ".html"
+def slug(cid): return "i_" + cid.replace("/", "_")
 def esc(s): return html.escape(str(s)) if s is not None else ""
 def short(h): return esc(h[:16] + "…") if h else ""
+
+CANONICAL = {}   # corpus_id -> version_id whose page keeps the stable corpus-level URL
+MULTI = set()    # corpus_ids with more than one authoritative version
+PAGES = {}       # (corpus_id, version_id) -> page filename
+
+def page_name(cid, ver=None):
+    """One page per version.
+
+    The canonical version (the latest, or the one no record supersedes) keeps the
+    existing corpus_id URL. Superseded versions get a version-qualified URL, so a
+    link to a specific version can never silently resolve to another version's text.
+    """
+    if ver is None or str(ver) == "":
+        return slug(cid) + ".html"
+    if str(ver) == CANONICAL.get(cid):
+        return slug(cid) + ".html"
+    return slug(cid) + "-v" + str(ver).replace("/", "_") + ".html"
 
 def page(title, body, active=""):
     parts = []
@@ -50,13 +67,34 @@ def render_text(txt):
     return "\n".join(out)
 
 insts = []
-for m in glob.glob(os.path.join(AUTH, "**", "metadata.yaml"), recursive=True):
+for m in sorted(glob.glob(os.path.join(AUTH, "**", "metadata.yaml"), recursive=True)):
     meta = yaml.safe_load(open(m, encoding="utf-8")); d = os.path.dirname(m)
     tp = os.path.join(d, "text.txt")
     meta["_text"] = open(tp, encoding="utf-8").read() if os.path.exists(tp) else ""
     cj = os.path.join(DER, meta["corpus_id"], str(meta["version_id"]), "concepts.json")
     meta["_concepts"] = json.load(open(cj, encoding="utf-8")) if os.path.exists(cj) else None
     insts.append(meta)
+
+_by_cid = {}
+for meta in insts:
+    _by_cid.setdefault(meta["corpus_id"], []).append(meta)
+for cid, group in _by_cid.items():
+    if len(group) > 1:
+        MULTI.add(cid)
+    live = [m for m in group if not m.get("superseded_by")] or group
+    CANONICAL[cid] = str(max(live, key=lambda m: str(m.get("version_id", "")))["version_id"])
+for meta in insts:
+    PAGES[(meta["corpus_id"], str(meta["version_id"]))] = page_name(meta["corpus_id"], meta["version_id"])
+if len(PAGES) != len(insts):
+    raise SystemExit("build_site: duplicate (corpus_id, version_id) record — two records share an identity")
+if len(set(PAGES.values())) != len(PAGES):
+    raise SystemExit("build_site: page-name collision — two records would write the same file")
+
+def record_link(target):
+    target = str(target)
+    cid, _, ver = target.rpartition("/")
+    href = PAGES.get((cid, ver))
+    return ('<a href="' + esc(href) + '">' + esc(target) + "</a>") if href else esc(target)
 
 for meta in insts:
     cid = meta["corpus_id"]
@@ -67,7 +105,13 @@ for meta in insts:
     p.append('<dt>Source</dt><dd><a href="' + esc(meta.get("source_url")) + '">' + esc(meta.get("source_publisher")) + "</a>" + src_flag + "</dd>")
     p.append("<dt>Retrieved</dt><dd>" + esc(meta.get("retrieval_date")) + "</dd>")
     p.append("<dt>Authentic languages</dt><dd>" + esc(", ".join(meta.get("authentic_languages", []))) + "</dd>")
+    if cid in MULTI or str(meta.get("version_id")) != str(meta.get("adoption_date")):
+        p.append("<dt>Version</dt><dd>" + esc(meta.get("version_id")) + "</dd>")
     p.append("<dt>Status</dt><dd>" + esc(meta.get("authoritative_status")) + " &middot; fidelity: <b>" + esc(meta.get("text_fidelity")) + "</b></dd>")
+    if meta.get("supersedes"):
+        p.append("<dt>Supersedes</dt><dd>" + record_link(meta["supersedes"]) + "</dd>")
+    if meta.get("superseded_by"):
+        p.append("<dt>Superseded by</dt><dd>" + record_link(meta["superseded_by"]) + "</dd>")
     p.append("<dt>Content hash</dt><dd><code>" + short(meta.get("content_hash")) + "</code></dd>")
     if meta.get("verification"):
         p.append("<dt>Verification</dt><dd>" + esc(meta["verification"].get("status")) + " — " + esc(meta["verification"].get("note")) + "</dd>")
@@ -92,7 +136,7 @@ for meta in insts:
             '<p class="sub">' + esc(meta.get("document_type")) + " &middot; adopted " + esc(meta.get("adoption_date") or "n/a")
             + eif + " &middot; <code>" + esc(cid) + "</code></p>" + prov
             + '<section class="auth"><h2>Authoritative text</h2>' + render_text(meta["_text"]) + "</section>" + concepts_html + "</article>")
-    open(os.path.join(SITE, sl(cid)), "w", encoding="utf-8").write(page(meta.get("short_title", cid), body))
+    open(os.path.join(SITE, page_name(cid, meta["version_id"])), "w", encoding="utf-8").write(page(meta.get("short_title", cid), body))
 
 _types = []
 for x in insts:
@@ -101,15 +145,24 @@ for x in insts:
 GROUPS = [tuple(g) for g in SITE_GROUPS] if SITE_GROUPS else [(dt, dt.replace("_", " ").capitalize()) for dt in _types]
 rows = ""
 for dt, label in GROUPS:
-    items = sorted([x for x in insts if x["document_type"] == dt], key=lambda x: str(x.get("adoption_date")))
+    items = sorted([x for x in insts if x["document_type"] == dt],
+                   key=lambda x: (str(x.get("adoption_date") or ""),
+                                  1 if x.get("superseded_by") else 0,
+                                  str(x.get("version_id") or "")))
     if not items: continue
     rows += "<h2>" + label + '</h2><ul class="list">'
     for x in items:
-        rows += ('<li><a href="' + sl(x["corpus_id"]) + '">' + esc(x["title"]) + '</a> <span class="mini">'
-                 + esc(x.get("adoption_date") or "") + " &middot; " + esc(x.get("text_fidelity")) + "</span></li>")
+        extra = ""
+        if x["corpus_id"] in MULTI:
+            extra = (" &middot; v" + esc(x.get("version_id")) +
+                     (" &middot; superseded" if x.get("superseded_by") else " &middot; current"))
+        rows += ('<li><a href="' + esc(page_name(x["corpus_id"], x["version_id"])) + '">' + esc(x["title"]) + '</a> <span class="mini">'
+                 + esc(x.get("adoption_date") or "") + " &middot; " + esc(x.get("text_fidelity")) + extra + "</span></li>")
     rows += "</ul>"
+_n_inst = len({x["corpus_id"] for x in insts})
 home = ("<h1>" + esc(CORPUS_NAME) + "</h1><p class=\"lead\">" + esc(CORPUS_TAGLINE) + "</p><p><b>"
-        + str(len(insts)) + "</b> instruments &middot; <b>" + str(sum(len(v) for v in CINDEX.values()))
+        + str(_n_inst) + "</b> instruments &middot; <b>" + str(len(insts))
+        + "</b> versions &middot; <b>" + str(sum(len(v) for v in CINDEX.values()))
         + "</b> concept-tagged provisions &middot; <a href=\"concepts.html\">browse by concept →</a></p>" + rows)
 open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(page("Home", home, "home"))
 
@@ -121,10 +174,10 @@ for c in VOCAB:
         sec += '<p class="mini">(no provisions tagged)</p>'; continue
     by = {}
     for e in entries:
-        by.setdefault((e["short_title"], e["corpus_id"]), []).append(e["unit"])
+        by.setdefault((e["short_title"], e["corpus_id"], str(e.get("version_id") or "")), []).append(e["unit"])
     sec += '<ul class="list">'
-    for (sh, cid), us in by.items():
-        sec += '<li><a href="' + sl(cid) + '">' + esc(sh) + "</a>: " + esc("; ".join(us)) + "</li>"
+    for (sh, cid, ver), us in by.items():
+        sec += '<li><a href="' + esc(page_name(cid, ver)) + '">' + esc(sh) + "</a>: " + esc("; ".join(us)) + "</li>"
     sec += "</ul>"
 cpage = ('<h1>Browse by concept <span class="tag">derived &middot; unofficial &middot; model &middot; unreviewed</span></h1>'
          '<p class="lead">Neutral legal concepts and the provisions across the corpus that address each. Tags are a '
