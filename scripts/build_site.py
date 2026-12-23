@@ -4,7 +4,7 @@ Read-only and regenerable: the repository is the single source of truth; this
 renders it into site/. No external dependencies. Every instrument page shows the
 authoritative text AND its provenance; derived concept tags are clearly labelled.
 """
-import glob, html, json, os, re
+import glob, html, json, os, re, shutil
 import yaml
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,7 +41,8 @@ def page_name(cid, ver=None):
 def page(title, body, active=""):
     parts = []
     for k, href, label in [("home", "index.html", "Home"), ("concepts", "concepts.html", "Concepts"),
-                           ("about", "about.html", "About &amp; provenance")]:
+                           ("about", "about.html", "About &amp; provenance"),
+                           ("audit", "audit-dashboard.html", "Audit dashboard")]:
         cls = ' class="on"' if active == k else ''
         parts.append('<a href="' + href + '"' + cls + '>' + label + '</a>')
     nav = "".join(parts)
@@ -219,4 +220,6 @@ open(os.path.join(SITE, "style.css"), "w", encoding="utf-8").write(
 "table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}\n"
 ".chip{display:inline-block;background:#eef4fb;color:var(--accent);text-decoration:none;padding:1px 8px;border-radius:20px;font-size:.8rem;margin:2px 3px 2px 0}\n"
 "footer{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;padding:18px 20px 40px;margin-top:30px}\n")
+shutil.copyfile(os.path.join(REPO, "audit-dashboard.html"),
+                os.path.join(SITE, "audit-dashboard.html"))
 print("site files:", sorted(os.listdir(SITE)))

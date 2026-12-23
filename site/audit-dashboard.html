@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBNJ / High Seas Treaty Corpus — Audit</title>
+<style>
+  :root{
+    --surface:#fcfcfb; --page:#f9f9f7; --primary:#0b0b0b; --secondary:#52514e;
+    --muted:#898781; --grid:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,.10);
+    --good:#0ca30c; --good-ink:#006300; --warn:#c98500;
+    --blue:#2a78d6; --amber:#eda100; --cur:#256abf; --kw:#86b6ef; --untag:#e1e0d9;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --surface:#1a1a19; --page:#0d0d0d; --primary:#fff; --secondary:#c3c2b7;
+    --muted:#898781; --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,.10);
+    --good:#0ca30c; --good-ink:#0ca30c; --warn:#eda100;
+    --blue:#3987e5; --amber:#eda100; --cur:#3987e5; --kw:#256abf; --untag:#2c2c2a;
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--primary);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;
+    -webkit-font-smoothing:antialiased;padding:32px 20px 56px}
+  .wrap{max-width:1060px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;margin-bottom:4px}
+  h1{font-size:23px;margin:0;font-weight:650;letter-spacing:-.01em}
+  .sub{color:var(--secondary);font-size:14px}
+  .banner{display:flex;align-items:center;gap:10px;margin:18px 0 26px;padding:12px 16px;
+    background:var(--surface);border:1px solid var(--border);border-radius:12px}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+    margin:34px 0 12px;font-weight:650}
+  h2 .plain{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+  .grid{display:grid;gap:12px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px 16px}
+  .tile .v{font-size:30px;font-weight:660;letter-spacing:-.02em;line-height:1.05}
+  .tile .l{font-size:12.5px;color:var(--secondary);margin-top:5px}
+  .tile .n{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .ok{color:var(--good-ink)}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+    padding:2px 8px;border-radius:999px;border:1px solid var(--border)}
+  .chip.good{color:var(--good-ink)} .chip.warn{color:var(--warn)}
+  .cols2{grid-template-columns:1fr 1fr}
+  .cols3{grid-template-columns:1.4fr 1fr}
+  @media(max-width:720px){.cols2,.cols3{grid-template-columns:1fr}}
+  .bar{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px;margin:10px 0 6px}
+  .seg{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;
+    color:#fff;min-width:26px;border-radius:4px;white-space:nowrap;overflow:hidden;padding:0 6px}
+  .seg.light-ink{color:var(--primary)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--secondary);margin-top:2px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:11px;height:11px;border-radius:3px;flex:none}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--grid)}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  .jflex{display:flex;align-items:center;gap:8px}
+  .jbar{height:8px;border-radius:4px;background:var(--blue);flex:none}
+  b.h{font-size:14px}
+  ul.items{list-style:none;padding:0;margin:6px 0 0}
+  ul.items li{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--grid);font-size:13.5px}
+  ul.items li:last-child{border-bottom:none}
+  .mk{flex:none;font-weight:700}.mk.done{color:var(--good-ink)}.mk.open{color:var(--warn)}
+  .items .d{color:var(--secondary);font-size:12.5px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    background:color-mix(in srgb,var(--muted) 14%,transparent);padding:1px 5px;border-radius:4px}
+  footer{margin-top:34px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+  footer a{color:var(--secondary)}
+  .fine{font-size:11.5px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"><header><h1>BBNJ / High Seas Treaty Corpus — Audit</h1><span class="sub">working build · as at 23 Dec 2026</span></header><div class="banner"><span class="dot" style="background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 22%,transparent)"></span>
+  <div><b>Green, with tracked open items.</b> <span class="sub">Validation and reproducibility gates pass — all 14 text-layer records re-derive byte-exact from their originals — and 16 of 16 records (15 instruments — the PrepCom report now has two dated versions) are fidelity-verified. Chinese and Arabic were verbatim-verified on 11 Jul 2026 by dual-OCR reconciliation against independent second engines (Tesseract chi_sim for Chinese; Google Cloud Vision for Arabic) — a process that exposed and fixed real corruption in both: garbled Article 1 definitions in Chinese, and ~1900 comma/letter errors in Arabic. Tracked in GAPS.md.</span></div></div><div class="grid kpis"><div class="card tile"><div class="v"><span class="">16</span></div><div class="l">Authoritative records</div><div class="n">15 instruments · UNCLOS + BBNJ framework</div></div><div class="card tile"><div class="v"><span class="ok">16 / 16</span></div><div class="l">Fidelity verified</div><div class="n">of 16 records · 15 instruments</div></div><div class="card tile"><div class="v"><span class="ok">14 / 14</span></div><div class="l">Byte-exact re-derivation</div><div class="n">text-layer records (extract.py)</div></div><div class="card tile"><div class="v"><span class="">924</span></div><div class="l">Structured provisions</div><div class="n">derived layer</div></div><div class="card tile"><div class="v"><span class="chip good">✓ PASS</span></div><div class="l">Validation gate</div><div class="n">schema · hashes · two-layer wall</div></div><div class="card tile"><div class="v"><span class="chip good">✓ REPRODUCIBLE</span></div><div class="l">Derived layer</div><div class="n">byte-identical rebuild</div></div></div><h2>Verification <span class="plain">— two independent axes, kept separate</span></h2><div class="grid cols2"><div class="card"><div class="jflex" style="justify-content:space-between"><b class="h">Fidelity — faithful to source</b><span class="chip good">✓ 16 / 16</span></div><p class="sub" style="margin:8px 0 0">Verified against byte-exact official PDFs. Text-layer records reconcile two independent extractors (pdftotext -raw + PyMuPDF) word-for-word plus rendered-page spot-checks. French &amp; Russian use a non-Unicode display/decoded font (no independent second extractor), so on 11 Jul 2026 they were verified by a full-text substitution-residue scan + completeness + page-image checks — Russian after repairing two italic-font runs and 75 leaked page markers at the reproducible source. Chinese was verbatim-verified on 11 Jul 2026 by dual-OCR reconciliation against an independent Tesseract chi_sim pass (97.9% character agreement) — which exposed real primary corruption in Article 1 (garbled definitions + a dropped preamble recital), reconstructed from the page images. Arabic was then verbatim-verified against an independent Google Cloud Vision OCR (98.7% character agreement): Vision matched the page images where EasyOCR had ~1900 comma/letter errors, so the Arabic text was re-derived from the Vision reading. All 16 records (15 instruments) are extracted_verified.</p></div><div class="card"><div class="jflex" style="justify-content:space-between"><b class="h">Reproducibility — byte-exact re-derivation</b><span class="chip good">✓ 14 / 14</span></div><p class="sub" style="margin:8px 0 0">scripts/extract.py re-derives each text from its stored original.pdf by committed code (pipelines.py) and checks the SHA-256; all 14 text-layer records reproduce byte-exact — now a CI gate. The two OCR records (Chinese, Arabic) use a separate render+OCR pipeline and sit outside this text-layer gate.</p></div></div><h2>Provenance &amp; integrity</h2><div class="grid cols2"><div class="card"><table><tr><td>Validation gate (schema · hashes · wall)</td><td class="n ok">PASS ✓</td></tr><tr><td>Derived layer rebuild</td><td class="n ok">byte-identical ✓</td></tr><tr><td>Two-layer wall (authoritative ↔ derived)</td><td class="n ok">enforced ✓</td></tr><tr><td>Text-extraction reproducibility</td><td class="n ok">14/14 byte-exact ✓</td></tr><tr><td>Authoritative layer</td><td class="n ">append-only</td></tr><tr><td>Repository model</td><td class="n ">single public repo</td></tr></table></div><div class="card"><b class="h">Authoritative status mix</b><table style="margin-top:8px"><tr><td>authentic_text</td><td class="n">16</td></tr></table></div></div><h2>Coverage &amp; monitoring</h2><div class="grid cols3"><div class="card"><b class="h">Instrument families</b>
+  <table style="margin-top:8px"><thead><tr><th>Family</th><th class="n">Records</th></tr></thead><tbody><tr><td><div class="jflex"><span class="jbar" style="width:60px"></span>treaty — BBNJ ×6 languages</div></td><td class="n">6</td></tr><tr><td><div class="jflex"><span class="jbar" style="width:42px"></span>resolution</div></td><td class="n">4</td></tr><tr><td><div class="jflex"><span class="jbar" style="width:24px"></span>implementing_agreement</div></td><td class="n">2</td></tr><tr><td><div class="jflex"><span class="jbar" style="width:15px"></span>convention — UNCLOS</div></td><td class="n">1</td></tr><tr><td><div class="jflex"><span class="jbar" style="width:15px"></span>decision</div></td><td class="n">1</td></tr><tr><td><div class="jflex"><span class="jbar" style="width:24px"></span>prepcom_document</div></td><td class="n">2</td></tr></tbody></table></div><div class="card"><b class="h">Source monitor — 11 watched</b><div class="bar" role="img"><div class="seg" style="flex:11;background:var(--blue)" title="11 server-rendered">11 server-rendered</div></div><div class="legend"><span><span class="sw" style="background:var(--blue)"></span>Auto (server-rendered UN pages)</span></div><p class="fine">All eleven are server-rendered UN pages a stdlib fetch can read, checked monthly and daily during the COP1 window (10–31 January 2027) by a GitHub Action. All 11 carry baselines recorded by the 23 Dec 2026 sweep; the seven changed pages were triaged (MGR notifications and COP1 pre-session documents recorded reference-only). Four COP1 pages were added: documents, high-level segment, credentials and registration, trust fund.</p></div></div><h2>Concept tagging <span class="plain">— quality dial, not a pass/fail gate</span></h2>
+  <div class="card"><div class="bar" role="img"><div class="seg" style="flex:78;background:var(--cur)" title="Curated 8.6%">Curated 8.6%</div><div class="seg" style="flex:367;background:var(--kw)" title="Rule-based 40.3%">Rule-based 40.3%</div><div class="seg light-ink" style="flex:466;background:var(--untag)" title="Untagged 51.2%">Untagged 51.2%</div></div><div class="legend"><span><span class="sw" style="background:var(--cur)"></span>Curated · 78 (flagship Agreement, human-reviewed)</span><span><span class="sw" style="background:var(--kw)"></span>Rule-based · 367 (automatic)</span><span><span class="sw" style="background:var(--untag);border:1px solid var(--border)"></span>Untagged · 466</span></div><p class="fine">Split by each instrument’s concepts.json tagging_method. The flagship BBNJ Agreement (78 provisions) is curated — provision-level tags hand-authored in scripts/concepts.py after a human review pass; the other records are rule_based (automatic). Untagged (largely intentional) = mostly UNCLOS articles outside the BBNJ vocabulary, plus non-English / OCR texts awaiting per-language tagging. Source: derived/**/concepts.json (tagging_method).</p></div><h2>Punch-list</h2><div class="grid cols2"><div class="card"><b class="h">Resolved</b><ul class="items"><li><span class="mk done">✓</span><span><b>Corpus assembled — 15 instruments</b> <span class="d">UNCLOS + its three implementing agreements (incl. BBNJ ×6 languages) + founding GA resolutions/decision + the 2026 PrepCom report, both advance and final A/AC.296/2026/9 versions.</span></span></li><li><span class="mk done">✓</span><span><b>UNCLOS space-drops fixed</b> <span class="d">475 merged tokens repaired via dual-extractor reconciliation; upgraded to extracted_verified.</span></span></li><li><span class="mk done">✓</span><span><b>PrepCom Report re-cleaned + verified</b> <span class="d">restored dropped document symbols, stripped page markers, fixed one space-drop.</span></span></li><li><span class="mk done">✓</span><span><b>Curated concept layer + BBNJ↔UNCLOS crosswalk</b> <span class="d">flagship tagged at provision level; the treaty's cross-references resolved to UNCLOS.</span></span></li><li><span class="mk done">✓</span><span><b>Published + self-maintaining</b> <span class="d">GitHub (CI integrity gate), Hugging Face dataset, Pages site, monthly source watch with daily COP1-window sweeps (10–31 Jan 2027).</span></span></li><li><span class="mk done">✓</span><span><b>Reproducibility established</b> <span class="d">extract.py + pipelines.py re-derive all 14 text-layer texts byte-exact from their originals; wired into CI.</span></span></li><li><span class="mk done">✓</span><span><b>French &amp; Russian fidelity verified (11 Jul 2026)</b> <span class="d">full-text residue scan + completeness + page-image checks; Russian: repaired two italic-font runs (the in-situ defined term and the BBNJ identifier) and 75 leaked page markers at the reproducible source, re-derived and re-hashed — extract.py remains byte-exact (14/14 today). Both upgraded to extracted_verified.</span></span></li><li><span class="mk done">✓</span><span><b>Chinese verbatim-verified via dual-OCR (11 Jul 2026)</b> <span class="d">independent Tesseract chi_sim second pass reconciled with the primary at 97.9% character agreement; reconstructed garbled Article 1 definitions + a dropped preamble recital from the page images and adjudicated the rest — upgraded to extracted_verified.</span></span></li><li><span class="mk done">✓</span><span><b>Arabic verbatim-verified via Google Vision (11 Jul 2026)</b> <span class="d">Tesseract ara was too weak (~78%), so an independent Google Cloud Vision pass was used: 98.7% char agreement with EasyOCR, Vision matches the page images where EasyOCR had ~1900 comma/letter errors. Re-derived Arabic from Vision → extracted_verified. All 16 records now verified.</span></span></li><li><span class="mk done">✓</span><span><b>Final PrepCom report ingested (2 Aug 2026)</b> <span class="d">the official-symbol issue A/AC.296/2026/9 superseded the advance-unedited version; both retained and linked via supersedes/superseded_by. Verified at 99.91% two-extractor agreement with zero words added. The editing was substantive: the advance cited decision 78/650, the final corrects it to 78/560.</span></span></li><li><span class="mk done">✓</span><span><b>Source monitor baselined; COP1 watch live (23 Dec 2026)</b> <span class="d">11 monitored UN pages now carry baselines from the 23 Dec 2026 sweep; four COP1 pages added and seven changed pages triaged (MGR notifications and COP1 pre-session documents recorded reference-only). Schedule: monthly outside COP1, daily 10–31 January 2027.</span></span></li></ul></div><div class="card"><b class="h">Open items — gaps &amp; enhancements</b><ul class="items"><li><span class="mk open">○</span><span><b>[enhancement] Concept tagging curated on flagship only</b> <span class="d">extend curation to other instruments / a UNCLOS-appropriate vocabulary.</span></span></li><li><span class="mk open">○</span><span><b>[pending] COP1 decisions (Jan 2027) + non-English secondary instruments</b> <span class="d">tracked by the monthly source watch with daily sweeps 10–31 January 2027; ingest as adopted. Final PrepCom report's other five UN languages (ar/zh/fr/ru/es) queued.</span></span></li></ul></div></div><footer><span>Generated 23 Dec 2026 — measured from the corpus's own tools</span><a href="https://github.com/dacheah/bbnj-high-seas-treaty-corpus">GitHub</a><a href="https://huggingface.co/datasets/dacheah/bbnj-high-seas-treaty-corpus">Hugging Face</a><a href="https://dacheah.github.io/bbnj-high-seas-treaty-corpus/">Browsable site</a></footer><p class="fine">A reference record — not legal advice. Verification covers the corpus's own provenance guarantees (faithful capture of the official source), not the correctness of any source text. Measured from the corpus's own tools and metadata on 23 Dec 2026.</p></div>
+<script>
+const DATA = {
+  title: "BBNJ / High Seas Treaty Corpus — Audit",
+  version: "working build",
+  asOf: "23 Dec 2026",
+  allGreen: false,
+  bannerNote: "Validation and reproducibility gates pass — all 14 text-layer records re-derive byte-exact from their originals — and 16 of 16 records (15 instruments — the PrepCom report now has two dated versions) are fidelity-verified. Chinese and Arabic were verbatim-verified on 11 Jul 2026 by dual-OCR reconciliation against independent second engines (Tesseract chi_sim for Chinese; Google Cloud Vision for Arabic) — a process that exposed and fixed real corruption in both: garbled Article 1 definitions in Chinese, and ~1900 comma/letter errors in Arabic. Tracked in GAPS.md.",
+  kpis: [
+    {v:"16",     l:"Authoritative records",  n:"15 instruments · UNCLOS + BBNJ framework"},
+    {v:"16 / 16",l:"Fidelity verified",         n:"of 16 records · 15 instruments", status:"good"},
+    {v:"14 / 14", l:"Byte-exact re-derivation",   n:"text-layer records (extract.py)", status:"good"},
+    {v:"924",    l:"Structured provisions",      n:"derived layer"},
+    {chip:"PASS", chipKind:"good", l:"Validation gate", n:"schema · hashes · two-layer wall"},
+    {chip:"REPRODUCIBLE", chipKind:"good", l:"Derived layer", n:"byte-identical rebuild"}
+  ],
+  verification: {
+    fidelity: {ratio:"16 / 16", note:"Verified against byte-exact official PDFs. Text-layer records reconcile two independent extractors (pdftotext -raw + PyMuPDF) word-for-word plus rendered-page spot-checks. French & Russian use a non-Unicode display/decoded font (no independent second extractor), so on 11 Jul 2026 they were verified by a full-text substitution-residue scan + completeness + page-image checks — Russian after repairing two italic-font runs and 75 leaked page markers at the reproducible source. Chinese was verbatim-verified on 11 Jul 2026 by dual-OCR reconciliation against an independent Tesseract chi_sim pass (97.9% character agreement) — which exposed real primary corruption in Article 1 (garbled definitions + a dropped preamble recital), reconstructed from the page images. Arabic was then verbatim-verified against an independent Google Cloud Vision OCR (98.7% character agreement): Vision matched the page images where EasyOCR had ~1900 comma/letter errors, so the Arabic text was re-derived from the Vision reading. All 16 records (15 instruments) are extracted_verified."},
+    reproduction: {ratio:"14 / 14", note:"scripts/extract.py re-derives each text from its stored original.pdf by committed code (pipelines.py) and checks the SHA-256; all 14 text-layer records reproduce byte-exact — now a CI gate. The two OCR records (Chinese, Arabic) use a separate render+OCR pipeline and sit outside this text-layer gate."},
+    reproductionNote: ""
+  },
+  provenance: [
+    ["Validation gate (schema · hashes · wall)", "PASS ✓", "good"],
+    ["Derived layer rebuild", "byte-identical ✓", "good"],
+    ["Two-layer wall (authoritative ↔ derived)", "enforced ✓", "good"],
+    ["Text-extraction reproducibility", "14/14 byte-exact ✓", "good"],
+    ["Authoritative layer", "append-only"],
+    ["Repository model", "single public repo"]
+  ],
+  statusMix: [ ["authentic_text", 16] ],
+  branches: [
+    ["treaty — BBNJ ×6 languages", 6], ["resolution", 4], ["implementing_agreement", 2],
+    ["convention — UNCLOS", 1], ["decision", 1], ["prepcom_document", 2]
+  ],
+  monitor: {
+    heading: "Source monitor — 11 watched",
+    segments: [ {label:"11 server-rendered", value:11, hue:"var(--blue)"} ],
+    legend: [ {sw:"var(--blue)", text:"Auto (server-rendered UN pages)"} ],
+    note: "All eleven are server-rendered UN pages a stdlib fetch can read, checked monthly and daily during the COP1 window (10–31 January 2027) by a GitHub Action. All 11 carry baselines recorded by the 23 Dec 2026 sweep; the seven changed pages were triaged (MGR notifications and COP1 pre-session documents recorded reference-only). Four COP1 pages were added: documents, high-level segment, credentials and registration, trust fund."
+  },
+  tagging: {
+    heading: "Concept tagging",
+    headingPlain: "— quality dial, not a pass/fail gate",
+    segments: [
+      {label:"Curated 8.6%",    value:78,  hue:"var(--cur)"},
+      {label:"Rule-based 40.3%",value:367, hue:"var(--kw)"},
+      {label:"Untagged 51.2%",  value:466, hue:"var(--untag)", lightInk:true}
+    ],
+    legend: [
+      {sw:"var(--cur)",   text:"Curated · 78 (flagship Agreement, human-reviewed)"},
+      {sw:"var(--kw)",    text:"Rule-based · 367 (automatic)"},
+      {sw:"var(--untag)", text:"Untagged · 466", ring:true}
+    ],
+    note: "Split by each instrument\u2019s concepts.json tagging_method. The flagship BBNJ Agreement (78 provisions) is curated — provision-level tags hand-authored in scripts/concepts.py after a human review pass; the other records are rule_based (automatic). Untagged (largely intentional) = mostly UNCLOS articles outside the BBNJ vocabulary, plus non-English / OCR texts awaiting per-language tagging. Source: derived/**/concepts.json (tagging_method)."
+  },
+  resolved: [
+    {t:"Corpus assembled — 15 instruments", d:"UNCLOS + its three implementing agreements (incl. BBNJ ×6 languages) + founding GA resolutions/decision + the 2026 PrepCom report, both advance and final A/AC.296/2026/9 versions."},
+    {t:"UNCLOS space-drops fixed", d:"475 merged tokens repaired via dual-extractor reconciliation; upgraded to extracted_verified."},
+    {t:"PrepCom Report re-cleaned + verified", d:"restored dropped document symbols, stripped page markers, fixed one space-drop."},
+    {t:"Curated concept layer + BBNJ↔UNCLOS crosswalk", d:"flagship tagged at provision level; the treaty's cross-references resolved to UNCLOS."},
+    {t:"Published + self-maintaining", d:"GitHub (CI integrity gate), Hugging Face dataset, Pages site, monthly source watch with daily COP1-window sweeps (10–31 Jan 2027)."},
+    {t:"Reproducibility established", d:"extract.py + pipelines.py re-derive all 14 text-layer texts byte-exact from their originals; wired into CI."},
+    {t:"French & Russian fidelity verified (11 Jul 2026)", d:"full-text residue scan + completeness + page-image checks; Russian: repaired two italic-font runs (the in-situ defined term and the BBNJ identifier) and 75 leaked page markers at the reproducible source, re-derived and re-hashed — extract.py remains byte-exact (14/14 today). Both upgraded to extracted_verified."},
+    {t:"Chinese verbatim-verified via dual-OCR (11 Jul 2026)", d:"independent Tesseract chi_sim second pass reconciled with the primary at 97.9% character agreement; reconstructed garbled Article 1 definitions + a dropped preamble recital from the page images and adjudicated the rest — upgraded to extracted_verified."},
+    {t:"Arabic verbatim-verified via Google Vision (11 Jul 2026)", d:"Tesseract ara was too weak (~78%), so an independent Google Cloud Vision pass was used: 98.7% char agreement with EasyOCR, Vision matches the page images where EasyOCR had ~1900 comma/letter errors. Re-derived Arabic from Vision → extracted_verified. All 16 records now verified."},
+    {t:"Final PrepCom report ingested (2 Aug 2026)", d:"the official-symbol issue A/AC.296/2026/9 superseded the advance-unedited version; both retained and linked via supersedes/superseded_by. Verified at 99.91% two-extractor agreement with zero words added. The editing was substantive: the advance cited decision 78/650, the final corrects it to 78/560."},
+    {t:"Source monitor baselined; COP1 watch live (23 Dec 2026)", d:"11 monitored UN pages now carry baselines from the 23 Dec 2026 sweep; four COP1 pages added and seven changed pages triaged (MGR notifications and COP1 pre-session documents recorded reference-only). Schedule: monthly outside COP1, daily 10–31 January 2027."}
+  ],
+  open: [
+    {t:"[enhancement] Concept tagging curated on flagship only", d:"extend curation to other instruments / a UNCLOS-appropriate vocabulary."},
+    {t:"[pending] COP1 decisions (Jan 2027) + non-English secondary instruments", d:"tracked by the monthly source watch with daily sweeps 10–31 January 2027; ingest as adopted. Final PrepCom report's other five UN languages (ar/zh/fr/ru/es) queued."}
+  ],
+  links: [
+    {label:"GitHub", href:"https://github.com/dacheah/bbnj-high-seas-treaty-corpus"},
+    {label:"Hugging Face", href:"https://huggingface.co/datasets/dacheah/bbnj-high-seas-treaty-corpus"},
+    {label:"Browsable site", href:"https://dacheah.github.io/bbnj-high-seas-treaty-corpus/"}
+  ],
+  footNote: "A reference record — not legal advice. Verification covers the corpus's own provenance guarantees (faithful capture of the official source), not the correctness of any source text. Measured from the corpus's own tools and metadata on 23 Dec 2026."
+};
+
+const el=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;};
+const esc=(s)=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function bar(segs){
+  const total=segs.reduce((a,s)=>a+(s.value||0),0)||1;
+  return `<div class="bar" role="img">`+segs.map(s=>
+    `<div class="seg${s.lightInk?" light-ink":""}" style="flex:${s.value};background:${s.hue}" title="${esc(s.label)}">${esc(s.label)}</div>`).join("")+`</div>`;
+}
+function legend(items){
+  return `<div class="legend">`+items.map(i=>
+    `<span><span class="sw" style="background:${i.sw}${i.ring?";border:1px solid var(--border)":""}"></span>${esc(i.text)}</span>`).join("")+`</div>`;
+}
+const D=DATA, out=[];
+out.push(`<header><h1>${esc(D.title)}</h1><span class="sub">${esc(D.version)} · as at ${esc(D.asOf)}</span></header>`);
+out.push(`<div class="banner"><span class="dot" style="background:${D.allGreen?"var(--good)":"var(--warn)"};box-shadow:0 0 0 4px color-mix(in srgb,${D.allGreen?"var(--good)":"var(--warn)"} 22%,transparent)"></span>
+  <div><b>${D.allGreen?"All green.":"Green, with tracked open items."}</b> <span class="sub">${esc(D.bannerNote)}</span></div></div>`);
+
+out.push(`<div class="grid kpis">`+D.kpis.map(k=>{
+  const v=k.chip?`<span class="chip ${k.chipKind||""}">✓ ${esc(k.chip)}</span>`:`<span class="${k.status==="good"?"ok":""}">${esc(k.v)}</span>`;
+  return `<div class="card tile"><div class="v">${v}</div><div class="l">${esc(k.l)}</div><div class="n">${esc(k.n||"")}</div></div>`;
+}).join("")+`</div>`);
+
+if(D.verification){
+  const vc=(o,label,fallbackNote)=>o
+    ?`<div class="card"><div class="jflex" style="justify-content:space-between"><b class="h">${label}</b><span class="chip good">✓ ${esc(o.ratio)}</span></div><p class="sub" style="margin:8px 0 0">${esc(o.note)}</p></div>`
+    :`<div class="card"><div class="jflex" style="justify-content:space-between"><b class="h">${label}</b><span class="chip warn">○ not established</span></div><p class="sub" style="margin:8px 0 0">${esc(fallbackNote||"")}</p></div>`;
+  out.push(`<h2>Verification <span class="plain">— two independent axes, kept separate</span></h2><div class="grid cols2">${vc(D.verification.fidelity,"Fidelity — faithful to source")}${vc(D.verification.reproduction,"Reproducibility — byte-exact re-derivation",D.verification.reproductionNote)}</div>`);
+}
+
+out.push(`<h2>Provenance &amp; integrity</h2><div class="grid cols2"><div class="card"><table>`+
+  D.provenance.map(r=>`<tr><td>${esc(r[0])}</td><td class="n ${r[2]==="good"?"ok":""}">${r[1].indexOf("…")>-1?`<code>${esc(r[1])}</code>`:esc(r[1])}</td></tr>`).join("")+
+  `</table></div><div class="card"><b class="h">Authoritative status mix</b><table style="margin-top:8px">`+
+  D.statusMix.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td></tr>`).join("")+`</table></div></div>`);
+
+const jmax=Math.max(...D.branches.map(b=>b[1]),1);
+out.push(`<h2>Coverage &amp; monitoring</h2><div class="grid cols3"><div class="card"><b class="h">Instrument families</b>
+  <table style="margin-top:8px"><thead><tr><th>Family</th><th class="n">Records</th></tr></thead><tbody>`+
+  D.branches.map(b=>`<tr><td><div class="jflex"><span class="jbar" style="width:${Math.round(b[1]/jmax*54)+6}px"></span>${esc(b[0])}</div></td><td class="n">${b[1]}</td></tr>`).join("")+
+  `</tbody></table></div><div class="card"><b class="h">${esc(D.monitor.heading)}</b>${bar(D.monitor.segments)}${legend(D.monitor.legend)}<p class="fine">${esc(D.monitor.note)}</p></div></div>`);
+
+out.push(`<h2>${esc(D.tagging.heading)} <span class="plain">${esc(D.tagging.headingPlain||"")}</span></h2>
+  <div class="card">${bar(D.tagging.segments)}${legend(D.tagging.legend)}<p class="fine">${esc(D.tagging.note)}</p></div>`);
+
+const list=(arr,kind)=>`<ul class="items">`+arr.map(i=>`<li><span class="mk ${kind}">${kind==="done"?"✓":"○"}</span><span><b>${esc(i.t)}</b> <span class="d">${esc(i.d)}</span></span></li>`).join("")+`</ul>`;
+out.push(`<h2>Punch-list</h2><div class="grid cols2"><div class="card"><b class="h">Resolved</b>${list(D.resolved,"done")}</div><div class="card"><b class="h">Open items — gaps &amp; enhancements</b>${list(D.open,"open")}</div></div>`);
+
+out.push(`<footer><span>Generated ${esc(D.asOf)} — measured from the corpus's own tools</span>`+D.links.map(l=>`<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("")+`</footer><p class="fine">${esc(D.footNote)}</p>`);
+
+document.getElementById("root").innerHTML=out.join("");
+</script>
+</body>
+</html>
