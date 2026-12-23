@@ -2,7 +2,7 @@ name: watch-sources
 on:
   schedule:
     - cron: "0 6 1 * *"        # monthly (Phase 2)
-    - cron: "0 22 10-23 1 *"   # COP1 window: daily at 22:00 UTC (17:00 New York / 09:00 Sydney), 10-23 January 2027; remove after COP1
+    - cron: "0 22 10-31 1 *"   # COP1 window: daily at 22:00 UTC (17:00 New York / 09:00 Sydney), 10-31 January 2027; remove after COP1
   workflow_dispatch:
 
 # Previously absent. The issue step needs issues:write, and the commit step added below needs
