@@ -133,7 +133,7 @@ under `un/bbnj-agreement-2023-<lang>`, `version_id: 2023-06-19`, cross-linked to
 - **Queued (drafts, NOT law yet):** A/AC.296/2026/1–8 aids/draft decisions, host-country secretariat
   offers, and the CHM draft study — see `queue/candidates.md`; ingest the COP1-**adopted** versions.
 - **Live layer — still pending:** COP1 (11–22 January 2027) will produce the first binding COP
-  decisions. The monthly scheduled watch (`bbnj-cop1-watch`) + `monitoring/sources.json` track it;
+  decisions. The scheduled watch (`bbnj-cop1-watch`: monthly outside COP1, daily 10–23 January 2027) + `monitoring/sources.json` track it;
   the final **edited** PrepCom Report (with an official symbol, in six languages) will supersede the
   advance-unedited version as a new dated version.
 - **The final PrepCom Report has now appeared — found by the 2026-08-01 watch.** It is issued under the

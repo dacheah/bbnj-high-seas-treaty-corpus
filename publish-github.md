@@ -37,7 +37,7 @@ git push -u origin main
 ## 3. What happens automatically after the push
 - **CI integrity gate** (`.github/workflows/validate.yml`) runs `validate_corpus.py` on every push/PR —
   it should go green. This is your public tamper-evidence: anyone can recompute the hashes.
-- **Monthly source watcher** (`watch-sources.yml`) opens an issue when a monitored UN page changes.
+- **Scheduled source watcher** (`watch-sources.yml`) runs monthly outside COP1 and daily on 10–23 January 2027; it opens an issue when a monitored UN page changes.
 - Turn `GAPS.md` items (G-2b French/Russian audit, zh/ar OCR audit) into tracked issues.
 
 ## 4. Optional — host the browsable site
